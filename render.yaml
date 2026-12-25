@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: ai-quiz-generator
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      # Optional: server-side Gemini key. Users can also enter their own keys
+      # in Settings (stored in the browser, never on the server).
+      - key: GEMINI_API_KEY
+        sync: false

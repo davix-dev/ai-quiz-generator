@@ -1,0 +1,6 @@
+{
+  "name": "AI Quiz Generator",
+  "description": "Ứng dụng tạo câu hỏi trắc nghiệm tự động bằng AI theo chủ đề bất kỳ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
