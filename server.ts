@@ -698,6 +698,17 @@ async function startServer() {
 
   app.use(express.json({ limit: '10mb' }));
 
+  // GET /api/health — lightweight liveness check for uptime monitors (e.g. UptimeRobot).
+  // Does not call any AI provider, read API keys, or touch disk, so it is safe to ping often.
+  app.get('/api/health', (_req: Request, res: Response) => {
+    res.status(200).json({
+      ok: true,
+      status: 'ok',
+      uptimeSeconds: Math.round(process.uptime()),
+      timestamp: new Date().toISOString(),
+    });
+  });
+
   // GET /api/models (Gemini models list)
   app.get('/api/models', async (req: Request, res: Response) => {
     try {

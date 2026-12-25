@@ -47,6 +47,13 @@ Notes: `.env.local` is git-ignored and not uploaded. On Render's free plan the
 service sleeps after ~15 minutes of inactivity (cold start ~30–60s). All user
 data (progress, question bank, API keys) lives in the browser, so no disk is needed.
 
+To keep the free instance awake, create a free HTTP(s) monitor on
+[UptimeRobot](https://uptimerobot.com) (or similar) that pings
+`https://<your-service>.onrender.com/api/health` every 5 minutes.
+`GET /api/health` returns `200 {"ok":true,"status":"ok",...}` and does not call
+any AI provider. (Render still restarts free services occasionally for
+maintenance, and monthly free hours are capped at 750.)
+
 ## Local-first data
 
 The app no longer uses Firebase. Knowledge Map data (topic progress and incorrect
